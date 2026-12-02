@@ -1,0 +1,28 @@
+# Un workflow GitHub Actions répond à trois questions :
+# 1. Quand doit-il démarrer ?
+# 2. Sur quelle machine doit-il tourner ?
+# 3. Quelles commandes cette machine doit-elle exécuter ?
+
+
+name: Tests Python
+
+on: #Declancheur du workflow
+ push:
+ pull_request: 
+
+jobs: # Tâches executées par github
+ test:
+  runs-on: ubuntu-latest
+    
+  steps: # Actions / commandes du job
+   - name: Récupérer le code
+     uses: actions/checkout@v4 #Télécharge notre dépôt sur la machine temporaire
+            
+   - name: Configurer Python
+     uses: actions/setup-python@v5 #Installe et configure Python
+     with:
+      python-version: "3.11"
+
+   - name: Vérifier la syntaxe Python
+     run: python -m compileall . # Lance une commande terminal - compileall parcourt le dossier courant .
+                                          # et vérifie que les fichiers Python ont une syntaxe valide
