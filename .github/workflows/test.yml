@@ -2,6 +2,7 @@
 # 1. Quand doit-il démarrer ?
 # 2. Sur quelle machine doit-il tourner ?
 # 3. Quelles commandes cette machine doit-elle exécuter ?
+# https://www.stephane-robert.info/docs/pipeline-cicd/github/fondations/workflow/
 
 
 name: Tests Python
@@ -26,3 +27,5 @@ jobs: # Tâches executées par github
    - name: Vérifier la syntaxe Python
      run: python -m compileall . # Lance une commande terminal - compileall parcourt le dossier courant .
                                           # et vérifie que les fichiers Python ont une syntaxe valide
+   - name: Exécuter les tests
+     run: python -m unittest discover -s tests -v
